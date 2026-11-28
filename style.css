@@ -107,77 +107,139 @@ h1 {
     margin-bottom: 20px;
 }
 
-/* 蛋糕與蠟燭 */
+/* 蛋糕與蠟燭（雙層草莓鮮奶油升級版） */
 .cake-area {
     margin: 25px 0;
 }
 
 .cake {
     position: relative;
-    width: 120px;
-    height: 70px;
-    margin: 40px auto 10px;
+    width: 150px;
+    height: 95px;
+    margin: 45px auto 15px;
 }
 
+/* 蛋糕底盤 */
+.cake::after {
+    content: '';
+    position: absolute;
+    bottom: -8px;
+    left: -15px;
+    width: 180px;
+    height: 8px;
+    background: #d8e2dc;
+    border-radius: 10px;
+    box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+}
+
+/* 蛋糕主體 + 中間草莓夾心 */
 .sponge {
-    width: 120px;
-    height: 55px;
-    background: #f4a261;
-    border-radius: 10px 10px 5px 5px;
+    width: 150px;
+    height: 75px;
+    background: linear-gradient(
+        to bottom,
+        #ffe5d9 0%,
+        #ffe5d9 42%,
+        #ff8fa3 42%,
+        #ff8fa3 56%,
+        #ffd7ba 56%,
+        #ffd7ba 100%
+    );
+    border-radius: 14px 14px 6px 6px;
     position: absolute;
     bottom: 0;
+    box-shadow: inset 0 -5px 0 rgba(0,0,0,0.05);
+    z-index: 1;
 }
 
+/* 草莓糖霜與波浪垂墜效果 */
 .icing {
-    width: 124px;
-    height: 22px;
-    background: #fff;
-    border-radius: 10px;
+    width: 154px;
+    height: 24px;
+    background: #ff758f;
+    border-radius: 14px 14px 8px 8px;
     position: absolute;
-    top: 12px;
+    top: 18px;
     left: -2px;
-    box-shadow: 0 3px 0 #f1faee;
+    z-index: 2;
+    box-shadow: 0 3px 0 #ff4d6d;
 }
 
+/* 糖霜垂墜水滴與彩色糖針 */
+.icing::before {
+    content: '';
+    position: absolute;
+    top: 16px;
+    left: 12px;
+    width: 18px;
+    height: 16px;
+    background: #ff758f;
+    border-radius: 0 0 10px 10px;
+    box-shadow: 
+        32px 4px 0 #ff758f,
+        68px -2px 0 #ff758f,
+        104px 3px 0 #ff758f;
+}
+
+.icing::after {
+    content: '•  •  •  •  •';
+    position: absolute;
+    top: 2px;
+    left: 0;
+    width: 100%;
+    text-align: center;
+    color: #fff3b0;
+    font-size: 14px;
+    letter-spacing: 6px;
+}
+
+/* 條紋蠟燭 */
 .candle {
     width: 12px;
-    height: 35px;
-    background: repeating-linear-gradient(45deg, #457b9d, #457b9d 5px, #a8dadc 5px, #a8dadc 10px);
+    height: 36px;
+    background: repeating-linear-gradient(
+        45deg,
+        #48cae4,
+        #48cae4 5px,
+        #ffffff 5px,
+        #ffffff 10px
+    );
     position: absolute;
-    top: -20px;
-    left: 54px;
-    border-radius: 3px;
+    top: -16px;
+    left: 69px;
+    border-radius: 4px;
     cursor: pointer;
+    z-index: 3;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.15);
 }
 
-.flame {
-    width: 14px;
-    height: 22px;
-    background: radial-gradient(ellipse at bottom, #ffbe0b 0%, #fb5607 70%, transparent 100%);
-    border-radius: 50% 50% 20% 20%;
+/* 蠟燭燭芯 */
+.candle::before {
+    content: '';
     position: absolute;
-    top: -24px;
-    left: -1px;
+    top: -5px;
+    left: 5px;
+    width: 2px;
+    height: 5px;
+    background: #333;
+}
+
+/* 跳動火苗 */
+.flame {
+    width: 16px;
+    height: 24px;
+    background: radial-gradient(ellipse at bottom, #fff3b0 0%, #ffbe0b 45%, #fb5607 85%, transparent 100%);
+    border-radius: 50% 50% 25% 25%;
+    position: absolute;
+    top: -27px;
+    left: -2px;
+    box-shadow: 0 0 12px #ffbe0b;
     animation: flicker 0.4s infinite alternate;
 }
 
 @keyframes flicker {
-    from { transform: scale(1) rotate(-2deg); }
-    to { transform: scale(1.1) rotate(2deg); }
-}
-
-.message {
-    color: #4a4e69;
-    line-height: 1.8;
-    margin: 20px 0;
-    font-size: 1.05rem;
-}
-
-.signature {
-    margin-top: 10px;
-    font-weight: bold;
-    text-align: right;
-    color: #e63946;
+    from { transform: scale(1) rotate(-3deg); }
+    to { transform: scale(1.12) rotate(3deg); }
 }
 
 /* 刮刮樂區 */
