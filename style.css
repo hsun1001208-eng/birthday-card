@@ -73,7 +73,7 @@ body {
 
 .letter-preview {
     position: absolute;
-    top: 50%;
+    top: 66%;
     left: 50%;
     transform: translate(-50%, -50%);
     background: #fff;
@@ -81,7 +81,7 @@ body {
     border-radius: 6px;
     color: #333;
     font-weight: bold;
-    z-index: 2;
+    z-index: 4;
     white-space: nowrap;
 }
 
