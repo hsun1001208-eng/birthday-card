@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>生日快樂！專屬互動卡片</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- 引入彩帶特效套件 -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+</head>
+<body>
+
+    <!-- 初始畫面：信封 -->
+    <div id="envelope-container" class="container">
+        <div class="envelope" id="envelope">
+            <div class="flap"></div>
+            <div class="body"></div>
+            <div class="letter-preview">點擊開啟生日信件 💌</div>
+        </div>
+        <p class="hint">點擊信封打開驚喜</p>
+    </div>
+
+    <!-- 卡片主體（開啟後顯示） -->
+    <div id="card-container" class="container hidden">
+        <div class="card">
+            <h1>🎂 生日快樂，<span id="friend-name">王小明</span>！</h1>
+            
+            <!-- 互動蛋糕區 -->
+            <div class="cake-area">
+                <div class="cake">
+                    <div class="candle" id="candle" title="點擊吹熄蠟燭">
+                        <div class="flame" id="flame"></div>
+                    </div>
+                    <div class="icing"></div>
+                    <div class="sponge"></div>
+                </div>
+                <p id="cake-hint" class="hint">👆 許個願，然後點擊火苗吹熄蠟燭！</p>
+            </div>
+
+            <!-- 祝福文字區 -->
+            <div class="message">
+                <p>祝你新的一歲每天都開心順利，</p>
+                <p>考試歐趴、財源滾滾、願望通通實現！</p>
+                <p class="signature">—— 你的好同學 敬上</p>
+            </div>
+
+            <!-- 刮刮樂驚喜區 -->
+            <div class="scratch-section">
+                <p class="scratch-title">🎁 刮開下方領取生日小驚喜：</p>
+                <div class="scratch-box">
+                    <div class="secret-text">憑此畫面兌換：飲料一杯 🧋</div>
+                    <canvas id="scratch-canvas" width="260" height="70"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

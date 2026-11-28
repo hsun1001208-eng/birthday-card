@@ -1,0 +1,224 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow-x: hidden;
+}
+
+.container {
+    text-align: center;
+    padding: 20px;
+    transition: opacity 0.6s ease;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.hint {
+    margin-top: 15px;
+    color: #7f5539;
+    font-size: 0.95rem;
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 0.6; }
+    50% { opacity: 1; }
+}
+
+/* 信封樣式 */
+.envelope {
+    position: relative;
+    width: 280px;
+    height: 180px;
+    background: #e63946;
+    margin: 0 auto;
+    border-radius: 0 0 10px 10px;
+    cursor: pointer;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    transition: transform 0.3s ease;
+}
+
+.envelope:hover {
+    transform: translateY(-5px);
+}
+
+.flap {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 0;
+    border-left: 140px solid transparent;
+    border-right: 140px solid transparent;
+    border-top: 100px solid #d62828;
+    transform-origin: top;
+    transition: transform 0.5s ease;
+    z-index: 3;
+}
+
+.envelope.open .flap {
+    transform: rotateX(180deg);
+}
+
+.letter-preview {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: #fff;
+    padding: 12px 20px;
+    border-radius: 6px;
+    color: #333;
+    font-weight: bold;
+    z-index: 2;
+    white-space: nowrap;
+}
+
+/* 卡片主體樣式 */
+.card {
+    background: #fffdf9;
+    max-width: 400px;
+    width: 100%;
+    padding: 30px 25px;
+    border-radius: 20px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+    animation: popUp 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes popUp {
+    from { transform: scale(0.8); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+h1 {
+    color: #e63946;
+    font-size: 1.6rem;
+    margin-bottom: 20px;
+}
+
+/* 蛋糕與蠟燭 */
+.cake-area {
+    margin: 25px 0;
+}
+
+.cake {
+    position: relative;
+    width: 120px;
+    height: 70px;
+    margin: 40px auto 10px;
+}
+
+.sponge {
+    width: 120px;
+    height: 55px;
+    background: #f4a261;
+    border-radius: 10px 10px 5px 5px;
+    position: absolute;
+    bottom: 0;
+}
+
+.icing {
+    width: 124px;
+    height: 22px;
+    background: #fff;
+    border-radius: 10px;
+    position: absolute;
+    top: 12px;
+    left: -2px;
+    box-shadow: 0 3px 0 #f1faee;
+}
+
+.candle {
+    width: 12px;
+    height: 35px;
+    background: repeating-linear-gradient(45deg, #457b9d, #457b9d 5px, #a8dadc 5px, #a8dadc 10px);
+    position: absolute;
+    top: -20px;
+    left: 54px;
+    border-radius: 3px;
+    cursor: pointer;
+}
+
+.flame {
+    width: 14px;
+    height: 22px;
+    background: radial-gradient(ellipse at bottom, #ffbe0b 0%, #fb5607 70%, transparent 100%);
+    border-radius: 50% 50% 20% 20%;
+    position: absolute;
+    top: -24px;
+    left: -1px;
+    animation: flicker 0.4s infinite alternate;
+}
+
+@keyframes flicker {
+    from { transform: scale(1) rotate(-2deg); }
+    to { transform: scale(1.1) rotate(2deg); }
+}
+
+.message {
+    color: #4a4e69;
+    line-height: 1.8;
+    margin: 20px 0;
+    font-size: 1.05rem;
+}
+
+.signature {
+    margin-top: 10px;
+    font-weight: bold;
+    text-align: right;
+    color: #e63946;
+}
+
+/* 刮刮樂區 */
+.scratch-section {
+    margin-top: 25px;
+    padding-top: 20px;
+    border-top: 2px dashed #eee;
+}
+
+.scratch-title {
+    font-size: 0.9rem;
+    color: #666;
+    margin-bottom: 10px;
+}
+
+.scratch-box {
+    position: relative;
+    width: 260px;
+    height: 70px;
+    margin: 0 auto;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: inset 0 0 8px rgba(0,0,0,0.1);
+}
+
+.secret-text {
+    width: 100%;
+    height: 100%;
+    background: #fff3b0;
+    color: #d62828;
+    font-weight: bold;
+    font-size: 1.1rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#scratch-canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    cursor: crosshair;
+    touch-action: none;
+}
