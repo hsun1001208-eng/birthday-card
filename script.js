@@ -23,7 +23,7 @@ let isBlown = false;
 candle.addEventListener('click', () => {
     if (!isBlown) {
         flame.style.display = 'none';
-        cakeHint.textContent = '🎉 願望一定會實現！生日快樂！';
+        cakeHint.textContent = '🎊 願望一定會實現！生日快樂！';
         isBlown = true;
         fireConfetti();
     }
